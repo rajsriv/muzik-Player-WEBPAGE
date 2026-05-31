@@ -1,0 +1,248 @@
+.screenshotsCard {
+  grid-column: span 12;
+  grid-row: span 1; /* Collapsed */
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--card-white);
+  cursor: pointer; /* To indicate it can be expanded */
+  transition: background 0.3s ease;
+}
+
+.screenshotsCard.expanded {
+  grid-row: auto;
+  height: 600vh; /* Exactly 6 screens tall */
+  cursor: default;
+  background: var(--ink-dark);
+  padding: 0;
+  overflow: visible !important; /* Must be visible for position: sticky to work */
+}
+
+@media (min-width: 1024px) {
+  .screenshotsCard {
+    grid-column: span 8;
+  }
+  .screenshotsCard.expanded {
+    grid-column: span 12;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.title { 
+  line-height: 1; 
+  text-transform: uppercase;
+}
+
+.sub { 
+  max-width: 480px; 
+  font-weight: 500;
+  color: var(--ink-dark);
+}
+
+.stickyContainer {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background-color: #111111;
+  z-index: 0; /* Creates stacking context for pseudo-elements */
+}
+
+/* Pulsing Base Colors */
+.stickyContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle at 80% 10%, rgba(220, 180, 40, 0.6) 0%, transparent 50%),
+    radial-gradient(circle at 60% 80%, rgba(120, 60, 220, 0.7) 0%, transparent 80%),
+    radial-gradient(circle at 10% 20%, rgba(20, 20, 20, 0.9) 0%, transparent 60%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  animation: pulseColor 4s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+@keyframes pulseColor {
+  0% { 
+    transform: scale(1); 
+    opacity: 0.3; 
+    filter: brightness(0.6) saturate(0.8);
+  }
+  100% { 
+    transform: scale(1.3); 
+    opacity: 1; 
+    filter: brightness(1.6) saturate(1.2);
+  }
+}
+
+/* Static Masks, Noise, and Grid */
+.stickyContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: 
+    /* -1. Top Curved Black Masks */
+    radial-gradient(ellipse 90% 50% at 20% -10%, rgba(17,17,17,1) 0%, rgba(17,17,17,0.95) 40%, transparent 80%),
+    radial-gradient(ellipse 110% 40% at 85% -5%, rgba(17,17,17,1) 0%, rgba(17,17,17,0.9) 30%, transparent 80%),
+    
+    /* -0.5. Bottom Curved Black Masks */
+    radial-gradient(ellipse 100% 60% at 85% 110%, rgba(17,17,17,1) 0%, rgba(17,17,17,0.95) 40%, transparent 80%),
+    radial-gradient(ellipse 120% 45% at 25% 115%, rgba(17,17,17,1) 0%, rgba(17,17,17,0.9) 35%, transparent 80%),
+    
+    /* 0. Global Shadows to swallow the grid and noise in the dark edges (left & right) */
+    linear-gradient(to right, rgba(17,17,17,1) 0%, rgba(17,17,17,0.8) 15%, transparent 50%),
+    radial-gradient(circle at 0% 0%, rgba(17,17,17,1) 0%, transparent 60%),
+    linear-gradient(to left, rgba(17,17,17,1) 0%, rgba(17,17,17,0.8) 10%, transparent 40%),
+    radial-gradient(ellipse 100% 120% at 100% 100%, rgba(17,17,17,1) 0%, rgba(17,17,17,0.9) 20%, transparent 60%),
+    
+    /* 0.5. Frosted Glass Noise/Grain Overlay */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.35'/%3E%3C/svg%3E"),
+    
+    /* 1. Sharp Top-Left Highlights */
+    linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, transparent 4%),
+    linear-gradient(to right, rgba(255,255,255,0.1) 0%, transparent 4%),
+    
+    /* 2. Sharp Bottom-Right Shadows (These naturally form the black grid!) */
+    linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 8%),
+    linear-gradient(to left, rgba(0,0,0,0.6) 0%, transparent 8%),
+    
+    /* 3. Soft Drop Shadow for rounded feel */
+    linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 20%),
+    
+    /* 4. Rounded Corner Ambient Shadow */
+    radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,0.6) 100%);
+  
+  background-size: 
+    100% 100%, /* Top Curve 1 */
+    100% 100%, /* Top Curve 2 */
+    100% 100%, /* Bottom Curve 1 */
+    100% 100%, /* Bottom Curve 2 */
+    100% 100%, /* Global Left Shadow */
+    100% 100%, /* Global Top-Left Radial Shadow */
+    100% 100%, /* Global Right Shadow */
+    100% 100%, /* Global Bottom-Right Radial Shadow */
+    100px 100px, /* Noise */
+    80px 80px, /* Top highlight */
+    80px 80px, /* Left highlight */
+    80px 80px, /* Bottom shadow */
+    80px 80px, /* Right shadow */
+    80px 80px, /* Soft drop shadow */
+    80px 80px; /* Radial rounded corners/grid */
+}
+
+.topHeader {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.bgTextLayer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bgText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Inter', sans-serif;
+  font-size: 15vw;
+  font-weight: 900;
+  color: #FFFFFF;
+  white-space: nowrap;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bgText.prev { transform: translate(-50%, -150%); opacity: 0; }
+.bgText.next { transform: translate(-50%, 50%); opacity: 0; }
+.bgText.active { transform: translate(-50%, -50%); opacity: 1; }
+
+.centerPhoneLayer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 480px; /* Massive width */
+  height: 900px; /* Massive height */
+  pointer-events: none;
+}
+
+.phoneStack {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rot: 0deg; /* Default fallback */
+}
+.phoneStack.prev { transform: translateY(-80px) scale(1.6) rotate(calc(var(--rot) - 5deg)); opacity: 0; }
+.phoneStack.next { transform: translateY(80px) scale(1.6) rotate(calc(var(--rot) + 5deg)); opacity: 0; }
+.phoneStack.active { opacity: 1; transform: translateY(0) scale(1.8) rotate(var(--rot)); pointer-events: auto; }
+
+.bottomDetailLayer {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+  width: 320px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.detailItem {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.detailItem.prev { transform: translateY(-40px); opacity: 0; }
+.detailItem.next { transform: translateY(40px); opacity: 0; }
+.detailItem.active { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+.detailTitle {
+  font-size: 2rem;
+  color: white;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 780px) {
+  .topHeader {
+    top: 24px;
+    left: 24px;
+  }
+  .bottomDetailLayer {
+    bottom: 24px;
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .bgText {
+    font-size: 20vw;
+  }
+  .centerPhoneLayer {
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+}

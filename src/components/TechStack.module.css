@@ -1,0 +1,115 @@
+.techCard {
+  grid-column: span 12;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--card-white);
+}
+
+@media (min-width: 1024px) {
+  .techCard {
+    grid-column: span 4;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title { 
+  line-height: 1; 
+  text-transform: uppercase;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: auto;
+}
+
+.col { display: flex; flex-direction: column; }
+
+/* Stack pills — wrapping capsule cloud */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stackPill {
+  font-size: 0.78rem !important;
+  padding: 8px 18px !important;
+  font-weight: 800 !important;
+  border: 2px solid var(--ink-dark) !important;
+  color: var(--ink-dark) !important;
+  border-radius: var(--r-pill) !important;
+  box-shadow: none !important;
+  text-transform: uppercase;
+}
+
+/* Architecture steps */
+.arch {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.archRow {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.archStepWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+}
+
+.archStep {
+  font-size: 0.65rem !important;
+  padding: 5px 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.1em !important;
+  min-width: 40px;
+  text-align: center;
+  border-radius: var(--r-pill) !important;
+  border: 2px solid var(--ink-dark) !important;
+}
+
+.archLine {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--ink-dark);
+  margin: 4px 0;
+}
+
+.archText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 28px;
+}
+
+.archTitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--ink-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.archSub {
+  font-size: 0.85rem !important;
+  line-height: 1.5 !important;
+  font-weight: 500;
+}
+

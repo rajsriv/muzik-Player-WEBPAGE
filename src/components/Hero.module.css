@@ -1,0 +1,290 @@
+.hero {
+  grid-column: span 12;
+  grid-row: span 3;
+  background: var(--card-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-column: span 8;
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  height: 100%;
+}
+
+/* ── Copy ───────────────────────────────────── */
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  z-index: 10;
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  width: fit-content;
+  border: none;
+  padding: 4px 12px;
+  box-shadow: none;
+  border-radius: var(--r-pill);
+  background: var(--card-orange);
+  color: var(--ink-dark);
+}
+
+.eyebrowDot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: var(--r-pill);
+  border: none;
+}
+
+/* Headline */
+.headline {
+  margin-bottom: 24px;
+  line-height: 0.92;
+  color: var(--ink-dark);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Normal left-aligned text on desktop */
+.outlineTextDesktop {
+  display: block;
+}
+
+.outlineTextMobile {
+  width: 100%;
+  display: none;
+}
+
+.sub {
+  max-width: 340px;
+  margin-bottom: 32px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-dark);
+  font-weight: 500;
+}
+
+/* CTA row */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+/* Stat strip */
+.stats {
+  display: flex;
+  gap: 0;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  width: fit-content;
+  background: var(--card-white);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 24px;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.statNum {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--ink-dark);
+  line-height: 1;
+}
+
+.statLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+  margin-top: 4px;
+}
+
+/* ── Phones ─────────────────────────────────── */
+.phones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  height: 100%;
+  transform: translate(-100px, 350px);
+  /* Shifted more down and a little right */
+}
+
+.phoneA {
+  z-index: 2;
+}
+
+.phoneB {
+  z-index: 1;
+}
+
+@keyframes heroPhoneASlide {
+  0% {
+    transform: scale(3.5) rotate(-12deg) translateY(300px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(3.5) rotate(-12deg) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroPhoneBSlide {
+  0% {
+    transform: scale(2.8) rotate(10deg) translateY(360px) translateX(-40px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(2.8) rotate(10deg) translateY(60px) translateX(-40px);
+    opacity: 1;
+  }
+}
+
+.heroPhoneA {
+  opacity: 0;
+  animation: heroPhoneASlide 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+.heroPhoneB {
+  opacity: 0;
+  animation: heroPhoneBSlide 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+/* ── Responsive ──────────────────────────────── */
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .headline {
+    align-items: stretch;
+  }
+  .outlineTextDesktop {
+    display: none;
+  }
+  .outlineTextMobile {
+    display: block;
+  }
+
+  .eyebrow {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .actions>* {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stats {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stat {
+    padding: 12px 12px;
+  }
+
+  .stat .label {
+    font-size: 0.65rem;
+  }
+
+  .phoneA {
+    position: absolute;
+    top: 0;
+  }
+
+  .phoneB {
+    position: absolute;
+    top: 217px;
+    /* Shifted higher up to sit closer to Phone A */
+    margin-left: 150px;
+    /* Shifted more to the right */
+  }
+
+  .phones {
+    transform: none;
+    margin-top: -40px;
+    height: 480px;
+    /* Reduced to remove extra white space at bottom */
+    position: relative;
+    display: block;
+    /* Remove flex so absolute positioning takes over */
+  }
+
+  .heroPhoneA {
+    animation: heroPhoneAMobileSlide 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    transform-origin: center center;
+  }
+
+  .heroPhoneB {
+    animation: heroPhoneAMobileSlide 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    transform-origin: center center;
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes heroPhoneAMobileSlide {
+  0% {
+    transform: scale(1.4) rotate(75deg) translateY(100px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.4) rotate(75deg) translateY(0);
+    opacity: 1;
+  }
+}

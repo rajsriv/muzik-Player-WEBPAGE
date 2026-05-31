@@ -1,0 +1,74 @@
+.contentCard {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: clamp(32px, 6vw, 64px);
+  gap: 16px;
+  background: var(--card-white);
+}
+
+.contentCard h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.meta {
+  margin-bottom: 32px;
+}
+
+.contentCard h2 {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.contentCard h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.contentCard p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.contentCard ul {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+
+.contentCard li {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.contentCard a {
+  color: var(--ink-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.contentCard a:hover {
+  opacity: 0.6;
+}
+
+.contentCard code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9em;
+}

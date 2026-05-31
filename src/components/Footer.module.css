@@ -1,0 +1,132 @@
+.footerCard {
+  grid-column: span 12;
+  grid-row: span 1;
+  background: var(--card-dark) !important;
+}
+
+/* CTA block — two columns */
+.cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.ctaHeading {
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.ctaOutline {
+  -webkit-text-stroke: 3px var(--ink-light);
+  color: transparent;
+}
+
+.ctaRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 24px;
+}
+
+.ctaActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Bottom bar */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandMark {
+  width: 32px;
+  height: 32px;
+  background: var(--ink-light);
+  color: var(--ink-dark);
+  border-radius: var(--r-pill);
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandName {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--ink-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brandSub {
+  font-size: 0.72rem;
+  color: var(--muted-light);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.link {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+  transition: color 0.18s ease;
+  text-decoration: none;
+}
+.link:hover { color: var(--ink-light); }
+
+.credit {
+  font-size: 0.82rem;
+  color: var(--muted-light);
+  font-weight: 500;
+}
+
+.creditLink {
+  font-weight: 700;
+  color: var(--ink-light);
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .cta { 
+    grid-template-columns: 1fr; 
+    gap: 32px;
+  }
+  .ctaRight {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .bottom { 
+    flex-direction: column; 
+    align-items: flex-start; 
+  }
+  .links { 
+    justify-content: flex-start; 
+  }
+}

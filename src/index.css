@@ -1,0 +1,261 @@
+/* ─── Design Tokens — Neo-Brutalist Theme ────────────────────────── */
+:root {
+  /* Outer background */
+  --bg-page:     #f4f4f5;
+  
+  /* Main dark container (acts as the border/gap color) */
+  --bento-bg:    #111111;
+  --bento-border:#111111;
+  
+  /* Card colors */
+  --card-peach:  #ffffff;
+  --card-olive:  #ffffff;
+  --card-sand:   #ffffff;
+  --card-orange: #e2e8f0; /* Soft slate/grey-blue */
+  --card-white:  #ffffff;
+  --card-dark:   #111111;
+  
+  /* Type */
+  --ink-light:   #ffffff;
+  --ink-dark:    #111111;
+  --muted-light: rgba(255,255,255,0.8);
+  --muted-dark:  rgba(17,17,17,0.7);
+
+  /* Typography */
+  --font-head:   'Inter', sans-serif;
+  --font-body:   'Inter', sans-serif;
+
+  /* Radii */
+  --r-pill:      999px;
+  --r-container: 24px;
+  --r-card:      16px;
+  --r-sm:        0px;
+
+  /* Spacing */
+  --gap:         3px; /* Thick grid lines */
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-page);
+  color: var(--ink-dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding: 0; /* Full screen */
+  min-height: 100vh;
+}
+
+/* App Wrapper */
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.bento-app {
+  width: 100%;
+  max-width: 100%; /* Full screen */
+  background: var(--bento-bg);
+  border: 6px solid var(--ink-dark); /* Global bezel */
+  border-radius: 0;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  box-shadow: none;
+}
+
+.contents {
+  display: contents;
+}
+
+main.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: var(--gap);
+  flex: 1;
+  background: var(--bento-bg); /* Fills the gaps */
+  align-content: start;
+}
+
+img { display: block; max-width: 100%; border: none; }
+a   { color: inherit; text-decoration: none; }
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.4); }
+
+/* ─── Typography ─────────────────────────────────────────────────── */
+.heading-xl {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.heading-lg {
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.heading-md {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.label {
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.body-md {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────── */
+/* BENTO CARD BASE */
+.bento-card { 
+  border-radius: var(--r-card);
+  padding: clamp(20px, 5vw, 32px);
+  position: relative; 
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card-white); /* Default to white */
+  color: var(--ink-dark);
+}
+
+.text-dark { color: var(--ink-dark); }
+.text-light { color: var(--ink-light); }
+.muted-dark { color: var(--muted-dark); }
+.muted-light { color: var(--muted-light); }
+
+/* ─── Capsule Buttons ────────────────────────────────────────────── */
+.capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.capsule:active {
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+/* Primary — solid soft */
+.capsule-primary {
+  background: var(--card-orange);
+  color: var(--ink-dark);
+}
+
+/* Outline — white bg, dark border */
+.capsule-outline {
+  background: #f4f4f5;
+  color: var(--ink-dark);
+}
+.capsule-outline:hover { background: #f0f0f0; }
+
+/* Tag — grey bg, no shadow */
+.capsule-tag {
+  background: #eee;
+  color: var(--ink-dark);
+  border: 2px solid var(--ink-dark);
+  box-shadow: none;
+  font-size: 0.75rem;
+  padding: 6px 14px;
+}
+.text-dark .capsule-tag {
+  background: rgba(0,0,0,0.1);
+  color: var(--ink-dark);
+}
+
+/* ─── Section pill label ─────────────────────────────────────────── */
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-pill);
+  margin-bottom: 16px;
+}
+.text-dark .section-pill {
+  background: rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.1);
+  color: var(--ink-dark);
+}
+
+/* ─── Divider ────────────────────────────────────────────────────── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+.text-dark .divider { background: rgba(0,0,0,0.1); }
+
+/* ─── Blob — disabled ────────────────────────────────────────────── */
+.blob { display: none; }
+
+/* ─── Scroll reveal ──────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1),
+              transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ─── Onload Animations ──────────────────────────────────────────── */
+@keyframes onloadSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.onload {
+  opacity: 0;
+  animation: onloadSlideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }

@@ -1,0 +1,208 @@
+.headerCard {
+  grid-column: span 12;
+  grid-row: span 2;
+  background: var(--ink-dark) !important;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .headerCard {
+    grid-column: span 4;
+  }
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.title {
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.headerDesc {
+  margin-top: 32px;
+  font-weight: 500;
+}
+
+/* Feature Item Cards */
+.itemCard {
+  grid-column: span 12;
+  grid-row: span 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 32px;
+  cursor: default;
+  transition: background 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .itemCard { grid-column: span 6; }
+}
+
+@media (min-width: 1024px) {
+  .itemCard { grid-column: span 4; }
+}
+
+.itemCard:hover {
+  background: #f0f0f0 !important;
+}
+
+.itemTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.itemTag {
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  border-radius: var(--r-pill) !important;
+  border: none !important;
+  background: #f4f4f5 !important;
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.itemTitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.itemDesc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.itemArrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  transition: transform 0.2s ease;
+}
+.itemCard:hover .itemArrow {
+  transform: translateX(4px) translateY(-4px);
+}
+
+/* Collapsed Row */
+.collapsedRow {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@media (min-width: 1024px) {
+  .collapsedRow {
+    grid-column: span 4;
+  }
+}
+
+.lineBreak {
+  flex-basis: 100%;
+  height: 0;
+  margin: 0;
+}
+
+.circleItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: none;
+  font-family: var(--font-head);
+  font-size: 3rem;
+  font-weight: 900;
+  position: relative;
+  margin-left: -40px; /* Overlap effect */
+  transition: transform 0.2s ease, z-index 0s;
+  cursor: default;
+}
+
+.circleItem:first-child {
+  margin-left: 0;
+}
+
+/* Give black border to 01, 02, 03, 04 */
+.circleItem:nth-child(-n+4) {
+  border: 4px solid var(--ink-dark);
+}
+
+/* Because circle 5 is after lineBreak, it is actually nth-child(6) in DOM if lineBreak is present */
+.circleItem:nth-child(n+6) {
+  margin-top: -45px; /* Heavy vertical overlap! */
+}
+
+.borderWhite {
+  border: 4px solid white !important;
+  margin-left: 0 !important;
+}
+
+.circleItem:hover {
+  transform: translateY(-8px);
+  z-index: 10;
+}
+
+.sliderWrapper {
+  display: contents;
+}
+
+@media (max-width: 768px) {
+  .collapsedRow {
+    display: none !important;
+  }
+  
+  .sliderWrapper {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    grid-column: 1 / -1;
+    gap: var(--gap);
+    padding-top: 16px;
+    padding-bottom: 16px;
+    align-items: stretch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .sliderWrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sliderWrapper > .itemCard {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+
+  .hideOnDesktop {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hideOnDesktop {
+    display: none !important;
+  }
+  .itemArrow {
+    display: none !important;
+  }
+}
